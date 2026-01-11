@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>14天歐洲美食＋名勝＋聖誕之旅｜巴黎→尼斯→阿姆斯特丹→慕尼黑｜2026/11/22–12/05</title>
+
+  <!-- Tailwind CSS (required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js (required) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* 淺藍近乎透明背景（你要求） */
+    body{
+      background:
+        radial-gradient(1200px 600px at 15% 0%, rgba(56,189,248,.14) 0%, rgba(56,189,248,0) 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(99,102,241,.10) 0%, rgba(99,102,241,0) 60%),
+        linear-gradient(180deg, rgba(224,242,254,.55) 0%, rgba(239,246,255,.55) 40%, rgba(248,250,252,.70) 100%);
+      min-height: 100vh;
+    }
+
+    /* 玻璃卡片 */
+    .glass{
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .shadow-soft{ box-shadow: 0 14px 34px rgba(15,23,42,.10); }
+    .badge{ border: 1px solid rgba(15,23,42,.12); }
+    .card{ border: 1px solid rgba(15,23,42,.10); }
+    .mono{ font-variant-numeric: tabular-nums; }
+    .link{ text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Tabs 狀態 */
+    .tab-active{ border-bottom: 2px solid rgb(15 23 42); color: rgb(15 23 42); }
+    .tab-inactive{ border-bottom: 2px solid transparent; color: rgb(71 85 105); }
+
+    /* 手機 Tab 可橫向滑動（重點：手機不擠爆） */
+    .tabs-scroll{
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs-scroll::-webkit-scrollbar{ display:none; }
+
+    /* 手機：避免 input zoom（iOS 對小於 16px 的 input 會自動放大） */
+    input, select, textarea{ font-size: 16px; }
+
+    /* 列印時略過導覽 */
+    @media print{
+      header, #btnPrint{ display:none !important; }
+      body{ background:#fff !important; }
+      .glass{ background:#fff !important; }
+    }
+  </style>
+</head>
+
+<body class="text-slate-900">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 glass">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-start sm:items-center justify-between py-4 gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">
+              14天｜巴黎 → 尼斯/南法 → 阿姆斯特丹 → 慕尼黑｜美食＋名勝＋聖誕
+            </h1>
+            <span class="badge rounded-full px-3 py-1 text-xs bg-white/60">2026/11/22–12/05</span>
+            <span class="badge rounded-full px-3 py-1 text-xs bg-white/60">二人同行</span>
+            <span class="badge rounded-full px-3 py-1 text-xs bg-white/60">全航段飛機</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            去程：CX261（HKG 00:25 → CDG 07:35）｜回程：CX300（MUC 12:00 → HKG 06:00 +1日）
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnPrint" class="hidden sm:inline-flex items-center rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+            列印 / 存成 PDF
+          </button>
+          <button id="btnJumpNearest" class="hidden sm:inline-flex items-center rounded-lg bg-white/70 px-3 py-2 text-sm font-semibold text-slate-800 border border-slate-200 hover:bg-white">
+            自動跳到最接近的行程日
+          </button>
+        </div>
+      </div>
+
+      <!-- Nav Tabs (Mobile-friendly horizontal scroll) -->
+      <nav class="tabs-scroll pb-3">
+        <div class="flex gap-x-5 gap-y-2 text-sm font-semibold whitespace-nowrap">
+          <button class="navBtn tab-active py-2" data-target="overview">行程總覽</button>
+          <button class="navBtn tab-inactive py-2" data-target="daily">每日行程</button>
+          <button class="navBtn tab-inactive py-2" data-target="shopping">Day 3 購物清單</button>
+          <button class="navBtn tab-inactive py-2" data-target="transport">交通住宿</button>
+          <button class="navBtn tab-inactive py-2" data-target="food">美食地圖</button>
+          <button class="navBtn tab-inactive py-2" data-target="costs">估算費用</button>
+          <button class="navBtn tab-inactive py-2" data-target="flex">彈性旅遊</button>
+          <button class="navBtn tab-inactive py-2" data-target="prep">行前準備</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+
+    <!-- ========== OVERVIEW ========== -->
+    <section id="overview" class="pageSection">
+      <div class="grid lg:grid-cols-3 gap-4 sm:gap-6">
+        <div class="lg:col-span-2">
+          <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-lg sm:text-xl font-semibold">行程總覽（時間表）</h2>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="badge rounded-full px-3 py-1 bg-white/60">巴黎：Hôtel Régence Etoile（已訂）</span>
+                <span class="badge rounded-full px-3 py-1 bg-white/60">尼斯/南法：待定</span>
+                <span class="badge rounded-full px-3 py-1 bg-white/60">阿姆斯特丹：待定</span>
+                <span class="badge rounded-full px-3 py-1 bg-white/60">慕尼黑：待定</span>
+              </div>
+            </div>
+            <p class="text-slate-600 mt-2 text-sm">
+              風格：深度法國美食＋著名景點＋聖誕氛圍。巴黎以名勝＋精品購物＋舒適節奏；尼斯以蔚藍海岸日遊；阿姆斯特丹以運河與博物館；慕尼黑以聖誕市集作收官。
+            </p>
+
+            <!-- Mobile-safe table container -->
+            <div class="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white/60">
+              <table class="min-w-[720px] w-full text-sm">
+                <thead>
+                  <tr class="text-left text-slate-600">
+                    <th class="py-2 px-3">Day</th>
+                    <th class="py-2 px-3">日期</th>
+                    <th class="py-2 px-3">城市</th>
+                    <th class="py-2 px-3">主題重點</th>
+                    <th class="py-2 px-3">備註</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewTable" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 space-y-4 sm:space-y-6">
+          <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+            <h3 class="text-base sm:text-lg font-semibold">快速操作</h3>
+            <p class="text-sm text-slate-600 mt-2">
+              手機上建議使用「每日行程」逐日展開。每個點都附 Google Maps 連結。
+            </p>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button id="btnExpandAll" class="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold hover:bg-slate-50">
+                全部展開
+              </button>
+              <button id="btnCollapseAll" class="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold hover:bg-slate-50">
+                全部收合
+              </button>
+            </div>
+            <div class="mt-3 text-xs text-slate-500">
+              提示：若你們想更慢活，可把每日第一段延後 30–60 分鐘。
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+            <h3 class="text-base sm:text-lg font-semibold">巴黎已依你要求更新</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li>Day 2：Mont Saint-Michel 全日團</li>
+              <li>Day 3：凡爾賽宮上午＋三大百貨購物 5 小時</li>
+              <li>Day 4：羅浮宮不入場，改外圍打卡＋杜樂麗花園＋塞納河畔散步</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DAILY ITINERARY ========== -->
+    <section id="daily" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold">每日行程（Timeline）</h2>
+            <p class="text-slate-600 mt-1 text-sm">
+              已包含點到點路線、交通工具、預估時間、建議停留時間、Google Maps 連結。
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm w-full sm:w-[320px]">
+              <label class="text-xs text-slate-500">快速搜尋景點/餐廳</label>
+              <input id="dailySearch" class="w-full outline-none bg-transparent" placeholder="例如：凡爾賽 / Monaco / 市集..." />
+            </div>
+            <button id="btnJumpDay1" class="rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+              跳到 Day 1
+            </button>
+          </div>
+        </div>
+
+        <div id="dayCards" class="mt-5 space-y-3 sm:space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ========== DAY 3 SHOPPING ========== -->
+    <section id="shopping" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold">Day 3 購物清單（勾選器＋預算小計）</h2>
+            <p class="text-slate-600 mt-1 text-sm">
+              你可勾選項目、修改單價與數量；右側會自動計算小計（已保存，刷新不會不見）。
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnResetShopping" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+              重置
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <div class="text-sm text-slate-600">建議購物路線（總計 5 小時）：</div>
+            <div class="mt-2 text-sm font-semibold text-slate-900">
+              Galeries Lafayette → Printemps → Le Bon Marché + La Grande Épicerie
+            </div>
+            <div class="mt-2 flex flex-wrap gap-3 text-sm">
+              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Galeries+Lafayette+Haussmann">老佛爺 Maps</a>
+              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Printemps+Haussmann">春天百貨 Maps</a>
+              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Le+Bon+March%C3%A9">Le Bon Marché Maps</a>
+              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=La+Grande+%C3%89picerie+de+Paris">La Grande Épicerie Maps</a>
+            </div>
+
+            <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white/70">
+              <table class="min-w-[720px] w-full text-sm">
+                <thead>
+                  <tr class="text-left text-slate-600">
+                    <th class="py-2 px-3">選擇</th>
+                    <th class="py-2 px-3">類別</th>
+                    <th class="py-2 px-3">單價（EUR）</th>
+                    <th class="py-2 px-3">數量</th>
+                    <th class="py-2 px-3">小計（EUR）</th>
+                  </tr>
+                </thead>
+                <tbody id="shoppingRows" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-3 text-xs text-slate-500">
+              建議：香氛（Diptyque/Byredo）、巧克力（La Maison du Chocolat/Pierre Hermé）、食品/酒（La Grande Épicerie 一次完成）。
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <div class="text-sm text-slate-600">預算小計（EUR）</div>
+            <div class="mt-2 text-3xl font-semibold tracking-tight mono">
+              € <span id="shoppingSubtotal">0</span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-xs text-slate-600">已選項目</div>
+                <div class="mt-1 text-lg font-semibold"><span id="shoppingCount">0</span> 項</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-xs text-slate-600">總件數</div>
+                <div class="mt-1 text-lg font-semibold"><span id="shoppingQtyTotal">0</span> 件</div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label class="text-xs text-slate-600">備註（品牌/色號/目標清單）</label>
+              <textarea id="shoppingNotes" class="mt-1 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm outline-none focus:ring-2 focus:ring-slate-200"
+                rows="5" placeholder="例：香氛 75ml；美妝粉底色號；巧克力混合禮盒；酒送禮..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TRANSPORT & LODGING ========== -->
+    <section id="transport" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-semibold">交通住宿（航段＋住宿建議）</h2>
+        <p class="text-slate-600 mt-2 text-sm">
+          你已確認「全部飛機」。市內移動建議：巴黎/阿姆斯特丹/慕尼黑以地鐵/電車＋步行；尼斯與周邊可用火車/巴士/一日團。
+        </p>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4 overflow-x-auto">
+            <h3 class="font-semibold">已知航班</h3>
+            <table class="min-w-[560px] w-full text-sm mt-3">
+              <thead>
+                <tr class="text-left text-slate-600">
+                  <th class="py-2 pr-4">段</th>
+                  <th class="py-2 pr-4">航班</th>
+                  <th class="py-2 pr-4">出發</th>
+                  <th class="py-2 pr-4">到達</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2 pr-4">去程</td>
+                  <td class="py-2 pr-4 mono">CX261</td>
+                  <td class="py-2 pr-4 mono">11/22 00:25 HKG</td>
+                  <td class="py-2 pr-4 mono">11/22 07:35 CDG</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4">回程</td>
+                  <td class="py-2 pr-4 mono">CX300</td>
+                  <td class="py-2 pr-4 mono">12/05 12:00 MUC</td>
+                  <td class="py-2 pr-4 mono">12/06 06:00 HKG</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="mt-3 text-xs text-slate-500">
+              內陸航段（巴黎→尼斯→阿姆斯特丹→慕尼黑）未提供航班號，本行程以「建議時段＋機場路線」呈現。
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <h3 class="font-semibold">住宿選址建議（未定部分）</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li><b>尼斯</b>：Jean Médecin / Masséna / Old Town 外圍，便於電車與火車站（去摩納哥/坎城）。</li>
+              <li><b>阿姆斯特丹</b>：Canal Ring / Jordaan 或 Museumplein 附近，步行＋電車方便。</li>
+              <li><b>慕尼黑</b>：Altstadt-Lehel 或 Hauptbahnhof 周邊（去市集與機場省力）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOD MAP ========== -->
+    <section id="food" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold">美食地圖（高評價＋在地人愛）</h2>
+            <p class="text-slate-600 mt-1 text-sm">
+              可依城市與分類篩選；每家餐廳附 Google Maps。
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-2 w-full lg:w-auto">
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+              <label class="text-xs text-slate-500">城市</label>
+              <select id="foodCity" class="w-full outline-none bg-transparent">
+                <option value="ALL">全部</option>
+              </select>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+              <label class="text-xs text-slate-500">分類</label>
+              <select id="foodTag" class="w-full outline-none bg-transparent">
+                <option value="ALL">全部</option>
+              </select>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+              <label class="text-xs text-slate-500">搜尋</label>
+              <input id="foodSearch" class="w-full outline-none bg-transparent" placeholder="例：socca / bistro / rijsttafel..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2">
+            <div id="foodList" class="space-y-3"></div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <h3 class="font-semibold">快速攻略（你們二人最實用）</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li><b>巴黎</b>：午餐小酒館，晚餐挑一間想打卡；甜點作移動補給。</li>
+              <li><b>尼斯</b>：先吃在地小吃（socca/pan bagnat），再挑一晚海鮮或南法菜。</li>
+              <li><b>阿姆斯特丹</b>：一餐印尼 rijsttafel 很代表；另一餐可 farm-to-table。</li>
+              <li><b>慕尼黑</b>：市集熱紅酒＋小吃；甜點必試 Schmalznudel。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COSTS ========== -->
+    <section id="costs" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold">估算費用（交通＋門票）</h2>
+            <p class="text-slate-600 mt-1 text-sm">
+              可改單價/數量，並勾選是否納入總計；圖表同步更新。
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnResetCosts" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+              重置估算
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white/60 p-4 overflow-x-auto">
+            <table class="min-w-[860px] w-full text-sm">
+              <thead>
+                <tr class="text-left text-slate-600">
+                  <th class="py-2 px-3">納入</th>
+                  <th class="py-2 px-3">類別</th>
+                  <th class="py-2 px-3">項目</th>
+                  <th class="py-2 px-3">單價（EUR）</th>
+                  <th class="py-2 px-3">數量</th>
+                  <th class="py-2 px-3">小計（EUR）</th>
+                </tr>
+              </thead>
+              <tbody id="costRows" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <div class="text-sm text-slate-600">估算總計（EUR）</div>
+            <div class="mt-2 text-3xl font-semibold tracking-tight mono">
+              € <span id="costTotal">0</span>
+            </div>
+
+            <div class="mt-4">
+              <div class="text-xs text-slate-600">分類小計</div>
+              <div id="costBreakdown" class="mt-2 space-y-2 text-sm"></div>
+            </div>
+
+            <div class="mt-5">
+              <canvas id="costChart" height="220"></canvas>
+              <div class="mt-2 text-xs text-slate-500">
+                提示：點/滑到圖表柱狀可看到 tooltip。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FLEX PLAN ========== -->
+    <section id="flex" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-semibold">彈性旅遊（下雨天/疲累備案）</h2>
+        <p class="text-slate-600 mt-2 text-sm">
+          若遇雨天，把戶外段換成室內博物館/市場/購物中心；仍保留美食體驗與節奏。
+        </p>
+        <div class="mt-6 grid lg:grid-cols-2 gap-4" id="flexCards"></div>
+      </div>
+    </section>
+
+    <!-- ========== PREP ========== -->
+    <section id="prep" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-semibold">行前準備（行李清單＋緊急電話＋使領館）</h2>
+        <p class="text-slate-600 mt-2 text-sm">
+          已加入打勾保存（刷新不會不見），以及各國緊急電話＋使領館地址（含 Google Maps）。
+        </p>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-semibold">外遊執拾行李清單（Checklist）</h3>
+              <button id="btnResetPack" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-50">重置</button>
+            </div>
+            <div id="packList" class="mt-3 space-y-3"></div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <h3 class="font-semibold">緊急電話（必存）</h3>
+            <div class="mt-3 space-y-3 text-sm">
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">歐盟通用緊急電話</div>
+                <div class="mt-1 text-slate-700">112（法國/荷蘭/德國皆可用）</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">法國（France）</div>
+                <div class="mt-1 text-slate-700">15（醫療 SAMU）｜17（警察）｜18（消防）｜112（通用）</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">荷蘭（Netherlands）</div>
+                <div class="mt-1 text-slate-700">112（警/消/救護）｜非緊急警察：0900 8844</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">德國（Germany）</div>
+                <div class="mt-1 text-slate-700">112（救護/消防）｜110（警察）</div>
+              </div>
+            </div>
+
+            <h3 class="font-semibold mt-5">中國/英國使領館（Google Maps）</h3>
+            <div id="embassyList" class="mt-3 space-y-3 text-sm"></div>
+
+            <div class="mt-4 text-xs text-slate-500">
+              建議：護照資料頁、保險單、訂房資料各存一份離線＋雲端。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10">
+    <div class="text-xs text-slate-500">
+      本 SPA：Tailwind CSS + 原生 JavaScript + Chart.js；手機與電腦皆一致風格（玻璃感＋淺藍背景）。
+    </div>
+  </footer>
+
+  <script>
+    /***********************
+     * Helpers
+     ************************/
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+    const fmt2 = (n) => Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2, minimumFractionDigits:0});
+    const gmap = (q) => `https://www.google.com/maps?q=${encodeURIComponent(q)}`;
+
+    function loadLS(key, fallback){
+      try{ const raw=localStorage.getItem(key); return raw?JSON.parse(raw):fallback; }catch(e){ return fallback; }
+    }
+    function saveLS(key, value){
+      try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+    }
+
+    /***********************
+     * SPA Navigation
+     ************************/
+    const sections = $$('.pageSection');
+    const navBtns = $$('.navBtn');
+
+    function showSection(id){
+      sections.forEach(s=>s.classList.toggle('hidden', s.id!==id));
+      navBtns.forEach(b=>{
+        const active = b.dataset.target===id;
+        b.classList.toggle('tab-active', active);
+        b.classList.toggle('tab-inactive', !active);
+      });
+      window.scrollTo({top:0, behavior:'smooth'});
+
+      // 手機：自動把目前 tab 滾到中間附近
+      const activeBtn = navBtns.find(b=>b.dataset.target===id);
+      if(activeBtn){
+        activeBtn.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      }
+    }
+
+    navBtns.forEach(btn => btn.addEventListener('click', ()=>showSection(btn.dataset.target)));
+    $('#btnPrint').addEventListener('click', ()=>window.print());
+
+    /***********************
+     * Trip Data (14 Days)
+     ************************/
+    const tripDays = [
+      {day:1,date:"2026-11-22",city:"Paris",title:"抵達巴黎｜凱旋門＆香榭大道經典走線",hotel:"Hôtel Régence Etoile",
+       blocks:[
+        {time:"07:35",dur:"45 分鐘",title:"抵達 CDG → 前往酒店寄存行李/簡單整理",tips:"07:35 到達可即日開展旅程。",
+         route:[{from:"CDG 機場",to:"Hôtel Régence Etoile",mode:"RER B + 地鐵 / 計程車",eta:"約 60–90 分鐘",map:gmap("Hôtel Régence Etoile, Paris")}]},
+        {time:"10:30",dur:"1.5 小時",title:"凱旋門（外觀＋可選登頂）",
+         route:[{from:"酒店",to:"Arc de Triomphe",mode:"步行",eta:"約 8–12 分鐘",map:gmap("Arc de Triomphe")}]},
+        {time:"12:15",dur:"1.5 小時",title:"香榭麗舍大道（慢走＋咖啡）",
+         route:[{from:"凱旋門",to:"Champs-Élysées",mode:"步行",eta:"沿路即到",map:gmap("Champs-Élysées")}]},
+        {time:"14:10",dur:"35 分鐘",title:"自由之火（阿爾瑪橋）打卡",
+         route:[{from:"香榭一帶",to:"Flamme de la Liberté",mode:"地鐵/步行",eta:"約 20–35 分鐘",map:gmap("Flamme de la Liberté Paris")}]},
+        {time:"15:30",dur:"1.5 小時",title:"協和廣場 → 杜樂麗花園散步",
+         route:[
+          {from:"Pont de l'Alma",to:"Place de la Concorde",mode:"地鐵/步行",eta:"約 20–30 分鐘",map:gmap("Place de la Concorde")},
+          {from:"協和廣場",to:"Tuileries Garden",mode:"步行",eta:"約 8–12 分鐘",map:gmap("Tuileries Garden")}
+         ]},
+        {time:"19:00",dur:"1.5 小時",title:"晚餐：巴黎經典小酒館（從美食地圖選）",
+         route:[{from:"杜樂麗花園",to:"晚餐餐廳",mode:"地鐵/計程車",eta:"約 15–35 分鐘",map:gmap("Paris")}],
+         tips:"第一天建議不要排太晚，保留體力調時差。"}
+       ]},
+      {day:2,date:"2026-11-23",city:"Paris",title:"Mont Saint-Michel 一日團（全日）",hotel:"Hôtel Régence Etoile",
+       blocks:[
+        {time:"06:30",dur:"45 分鐘",title:"早餐＋前往集合點",
+         route:[{from:"酒店",to:"Tour 集合點（依訂單）",mode:"地鐵/計程車",eta:"約 15–40 分鐘",map:gmap("Paris")}],
+         tips:"建議帶保暖層＋輕便雨具。"},
+        {time:"07:30–20:30",dur:"全日",title:"Mont Saint-Michel（修道院＋海灣景色）",
+         route:[{from:"Paris",to:"Mont Saint-Michel",mode:"Tour 巴士",eta:"單程約 3.5–4.5 小時",map:gmap("Mont Saint-Michel")}],
+         tips:"晚歸建議簡單晚餐或回酒店休息。"}
+       ]},
+      {day:3,date:"2026-11-24",city:"Paris",title:"凡爾賽宮＋三大百貨購物 5 小時（含購物清單）",hotel:"Hôtel Régence Etoile",
+       blocks:[
+        {time:"08:00",dur:"交通",title:"前往凡爾賽宮（早出避人潮）",
+         route:[{from:"酒店",to:"Château de Versailles",mode:"RER C / 計程車",eta:"約 45–75 分鐘",map:gmap("Château de Versailles")}]},
+        {time:"09:15",dur:"3 小時",title:"凡爾賽宮＋花園（核心區）",
+         route:[{from:"凡爾賽",to:"宮殿主體/鏡廳/花園",mode:"步行",eta:"-",map:gmap("Palace of Versailles")}],
+         tips:"如天氣冷，可縮短戶外花園，把時間放室內展區。"},
+        {time:"13:30",dur:"交通＋午餐",title:"返回巴黎（Opéra/Haussmann 一帶）",
+         route:[{from:"Versailles",to:"Galeries Lafayette Haussmann",mode:"RER/地鐵",eta:"約 45–75 分鐘",map:gmap("Galeries Lafayette Haussmann")}]},
+        {time:"14:30–19:30",dur:"5 小時",title:"購物：老佛爺 → 春天 → Le Bon Marché＋La Grande Épicerie",
+         route:[
+          {from:"Galeries Lafayette",to:"Printemps",mode:"步行",eta:"約 5–10 分鐘",map:gmap("Printemps Haussmann")},
+          {from:"Printemps",to:"Le Bon Marché",mode:"地鐵/計程車",eta:"約 20–35 分鐘",map:gmap("Le Bon Marché")},
+          {from:"Le Bon Marché",to:"La Grande Épicerie",mode:"步行",eta:"約 1–3 分鐘",map:gmap("La Grande Épicerie de Paris")}
+         ],
+         tips:"購物與預算管理請用「Day 3 購物清單」分頁。"}
+       ]},
+      {day:4,date:"2026-11-25",city:"Paris",title:"羅浮宮外圍打卡＋杜樂麗花園＋塞納河畔｜晚間飛尼斯",hotel:"Hôtel Régence Etoile",
+       blocks:[
+        {time:"09:30",dur:"45 分鐘",title:"羅浮宮金字塔外圍打卡（不入場）",
+         route:[{from:"酒店",to:"Musée du Louvre",mode:"地鐵",eta:"約 25–35 分鐘",map:gmap("Musée du Louvre")}],
+         tips:"已按你們決定更新：只在門口/週邊拍照，避免排隊。"},
+        {time:"10:30",dur:"1 小時",title:"杜樂麗花園輕量散步",
+         route:[{from:"Louvre Pyramid",to:"Tuileries Garden",mode:"步行",eta:"約 3–8 分鐘",map:gmap("Tuileries Garden")}]},
+        {time:"12:00",dur:"2 小時",title:"塞納河畔散步＋輕午餐",
+         route:[{from:"Tuileries",to:"Seine River Paris",mode:"步行",eta:"即到",map:gmap("Seine River Paris")}],
+         tips:"下雨可改奧賽/蓬皮杜（見彈性旅遊）。"},
+        {time:"15:30",dur:"交通",title:"回酒店取行李→前往機場",
+         route:[
+          {from:"市中心",to:"Hôtel Régence Etoile",mode:"地鐵/計程車",eta:"約 25–45 分鐘",map:gmap("Hôtel Régence Etoile")},
+          {from:"酒店",to:"巴黎機場（CDG/ORY，依內陸航班）",mode:"RER/計程車",eta:"約 45–90 分鐘",map:gmap("Paris airport")}
+         ]},
+        {time:"19:00",dur:"飛行",title:"巴黎 → 尼斯（你提供：19:00 起飛）",
+         route:[{from:"Paris",to:"Nice Côte d'Azur Airport",mode:"飛機",eta:"約 1.5 小時＋登機流程",map:gmap("Nice Côte d'Azur Airport")}],
+         tips:"到尼斯後建議輕量晚餐或海邊散步。"}
+       ]},
+
+      {day:5,date:"2026-11-26",city:"Nice",title:"尼斯老城＋海濱散步＋在地小吃（socca）",
+       blocks:[
+        {time:"09:30",dur:"2 小時",title:"尼斯老城 Vieux Nice（慢走）",
+         route:[{from:"住宿（尼斯）",to:"Vieux Nice",mode:"步行/電車",eta:"約 10–25 分鐘",map:gmap("Vieux Nice")}]},
+        {time:"12:00",dur:"1.5 小時",title:"午餐：socca/在地小吃（建議 Chez Pipo）",
+         route:[{from:"Old Town",to:"Chez Pipo Nice",mode:"步行/電車",eta:"約 10–25 分鐘",map:gmap("Chez Pipo Nice")}]},
+        {time:"14:00",dur:"1.5 小時",title:"Promenade des Anglais 海濱散步",
+         route:[{from:"Old Town",to:"Promenade des Anglais",mode:"步行",eta:"約 10–20 分鐘",map:gmap("Promenade des Anglais")}]},
+        {time:"18:30",dur:"1.5 小時",title:"晚餐：南法菜/海鮮（從美食地圖選）",
+         route:[{from:"Promenade",to:"Nice",mode:"步行/計程車",eta:"約 10–25 分鐘",map:gmap("Nice")}]}]},
+
+      {day:6,date:"2026-11-27",city:"Nice",title:"摩納哥＋埃茲村（Monaco + Èze）一日",
+       blocks:[
+        {time:"08:30",dur:"交通",title:"尼斯 → 摩納哥",
+         route:[{from:"Nice-Ville Station",to:"Monaco-Monte-Carlo station",mode:"火車 TER",eta:"約 20–30 分鐘",map:gmap("Monaco-Monte-Carlo station")}]},
+        {time:"09:30",dur:"3 小時",title:"摩納哥：王宮區/港口/蒙地卡羅周邊",
+         route:[{from:"Monaco",to:"Prince's Palace of Monaco",mode:"步行/巴士",eta:"約 15–30 分鐘",map:gmap("Prince's Palace of Monaco")}]},
+        {time:"13:00",dur:"交通",title:"摩納哥 → 埃茲村 Èze",
+         route:[{from:"Monaco",to:"Èze Village",mode:"巴士/計程車",eta:"約 25–40 分鐘",map:gmap("Èze Village")}]},
+        {time:"13:45",dur:"2 小時",title:"埃茲村散步＋景觀點",
+         route:[{from:"Èze",to:"Jardin Exotique d'Èze",mode:"步行",eta:"約 10–20 分鐘",map:gmap("Jardin Exotique d'Èze")}],
+         tips:"可順路香水工坊（Fragonard）。"},
+        {time:"17:30",dur:"交通",title:"返回尼斯",
+         route:[{from:"Èze",to:"Nice",mode:"巴士/計程車",eta:"約 30–50 分鐘",map:gmap("Nice")}]}
+       ]},
+
+      {day:7,date:"2026-11-28",city:"Nice",title:"普羅旺斯小鎮＋酒莊體驗（建議一日團）",
+       blocks:[
+        {time:"08:30",dur:"30 分鐘",title:"集合出發（小鎮＋酒莊）",
+         route:[{from:"Nice",to:"Nice（Tour 集合點）",mode:"步行/電車",eta:"約 10–25 分鐘",map:gmap("Nice")}],
+         tips:"點位分散，一日團更省心。"},
+        {time:"09:30–17:30",dur:"全日",title:"普羅旺斯小鎮＋酒莊試飲（依團路線）",
+         route:[{from:"Nice",to:"Provence",mode:"Tour 車",eta:"視路線",map:gmap("Provence")}]}
+       ]},
+
+      {day:8,date:"2026-11-29",city:"Nice",title:"坎城＋安提布（Cannes + Antibes）半日／全日可調",
+       blocks:[
+        {time:"09:00",dur:"交通",title:"尼斯 → 坎城",
+         route:[{from:"Nice-Ville Station",to:"Cannes Station",mode:"火車 TER",eta:"約 30–40 分鐘",map:gmap("Cannes Station")}]},
+        {time:"10:00",dur:"2 小時",title:"坎城：海濱步道＋影展宮外觀",
+         route:[{from:"Cannes",to:"Palais des Festivals Cannes",mode:"步行",eta:"約 5–15 分鐘",map:gmap("Palais des Festivals et des Congrès de Cannes")}]},
+        {time:"12:30",dur:"交通",title:"坎城 → 安提布",
+         route:[{from:"Cannes",to:"Antibes",mode:"火車 TER",eta:"約 10–15 分鐘",map:gmap("Antibes")}]},
+        {time:"13:00",dur:"3 小時",title:"安提布老城＋港口（可選畢卡索博物館）",
+         route:[{from:"Antibes",to:"Vieil Antibes",mode:"步行",eta:"約 10–20 分鐘",map:gmap("Vieil Antibes")}]},
+        {time:"17:30",dur:"交通",title:"返回尼斯",
+         route:[{from:"Antibes",to:"Nice",mode:"火車 TER",eta:"約 20–30 分鐘",map:gmap("Nice")}]}
+       ]},
+
+      {day:9,date:"2026-11-30",city:"Amsterdam",title:"飛抵阿姆斯特丹｜運河巡航＋Jordaan 晚餐",
+       blocks:[
+        {time:"上午/中午",dur:"飛行",title:"尼斯 → 阿姆斯特丹（航班未提供：建議中午前後抵達）",
+         route:[{from:"Nice",to:"Amsterdam Schiphol",mode:"飛機",eta:"約 2 小時＋流程",map:gmap("Amsterdam Airport Schiphol")}]},
+        {time:"15:30",dur:"1 小時",title:"運河巡航 Canal Cruise",
+         route:[{from:"Centrum",to:"Canal Cruise",mode:"步行/電車",eta:"約 10–25 分鐘",map:gmap("Amsterdam Canal Cruise")}],
+         tips:"傍晚光線很好，適合拍照。"},
+        {time:"17:00",dur:"1.5 小時",title:"Jordaan 區散步＋咖啡",
+         route:[{from:"運河區",to:"Jordaan Amsterdam",mode:"步行",eta:"約 10–20 分鐘",map:gmap("Jordaan Amsterdam")}]},
+        {time:"19:00",dur:"1.5 小時",title:"晚餐：荷蘭家常菜（Moeders）",
+         route:[{from:"Jordaan",to:"Moeders Rozengracht 251 Amsterdam",mode:"步行/電車",eta:"約 10–25 分鐘",map:gmap("Moeders Rozengracht 251 Amsterdam")}]}
+       ]},
+
+      {day:10,date:"2026-12-01",city:"Amsterdam",title:"博物館日｜梵高＋國立博物館（或擇一）＋印尼 rijsttafel",
+       blocks:[
+        {time:"09:30",dur:"2 小時",title:"梵高博物館 Van Gogh Museum",
+         route:[{from:"住宿（Amsterdam）",to:"Van Gogh Museum",mode:"電車/步行",eta:"約 15–30 分鐘",map:gmap("Van Gogh Museum")}]},
+        {time:"12:00",dur:"1 小時",title:"午餐：Museumplein 附近輕食",
+         route:[{from:"Van Gogh Museum",to:"Museumplein",mode:"步行",eta:"約 3–8 分鐘",map:gmap("Museumplein")}]},
+        {time:"13:30",dur:"2 小時",title:"Rijksmuseum（或改城市漫遊）",
+         route:[{from:"Museumplein",to:"Rijksmuseum",mode:"步行",eta:"約 3–8 分鐘",map:gmap("Rijksmuseum")}]},
+        {time:"19:00",dur:"1.5 小時",title:"晚餐：印尼 rijsttafel（Sampurna）",
+         route:[{from:"Centrum",to:"Sampurna Singel 498 Amsterdam",mode:"電車/步行",eta:"約 10–25 分鐘",map:gmap("Sampurna Singel 498 Amsterdam")}]}
+       ]},
+
+      {day:11,date:"2026-12-02",city:"Munich",title:"飛抵慕尼黑｜瑪麗恩廣場聖誕市集",
+       blocks:[
+        {time:"上午",dur:"飛行",title:"阿姆斯特丹 → 慕尼黑（航班未提供）",
+         route:[{from:"Amsterdam",to:"Munich Airport",mode:"飛機",eta:"約 1.5 小時＋流程",map:gmap("Munich Airport")}]},
+        {time:"16:00",dur:"2.5 小時",title:"Marienplatz 聖誕市集（主場）",
+         route:[{from:"住宿（Munich）",to:"Marienplatz Munich",mode:"S/U-Bahn",eta:"約 10–25 分鐘",map:gmap("Marienplatz Munich")}],
+         tips:"熱紅酒＋市集小吃＋手作禮物。"},
+        {time:"19:00",dur:"1.5 小時",title:"晚餐：巴伐利亞傳統菜/啤酒館",
+         route:[{from:"Marienplatz",to:"Munich",mode:"步行/電車",eta:"約 10–25 分鐘",map:gmap("Munich")}]}]},
+
+      {day:12,date:"2026-12-03",city:"Munich",title:"寧芬堡宮＋Viktualienmarkt＋在地甜點",
+       blocks:[
+        {time:"10:00",dur:"2 小時",title:"寧芬堡宮 Nymphenburg Palace",
+         route:[{from:"Munich",to:"Nymphenburg Palace",mode:"電車/巴士",eta:"約 25–40 分鐘",map:gmap("Nymphenburg Palace")}]},
+        {time:"13:00",dur:"2 小時",title:"Viktualienmarkt 市集午餐＋小吃",
+         route:[{from:"Nymphenburg Palace",to:"Viktualienmarkt",mode:"電車/地鐵",eta:"約 25–45 分鐘",map:gmap("Viktualienmarkt")}]},
+        {time:"15:30",dur:"45 分鐘",title:"Café Frischhut（Schmalznudel）",
+         route:[{from:"Viktualienmarkt",to:"Café Frischhut München",mode:"步行",eta:"約 3–8 分鐘",map:gmap("Café Frischhut München")}]},
+        {time:"18:00",dur:"2 小時",title:"晚上再逛一個市集（可選）",
+         route:[{from:"Altstadt",to:"Munich Christmas market",mode:"步行/電車",eta:"約 10–25 分鐘",map:gmap("Munich Christmas market")}]}
+       ]},
+
+      {day:13,date:"2026-12-04",city:"Munich",title:"BMW Museum（或 Deutsches Museum）＋最後採購",
+       blocks:[
+        {time:"10:00",dur:"2.5 小時",title:"BMW Museum / Deutsches Museum（擇一）",
+         route:[{from:"Munich",to:"BMW Museum Munich",mode:"地鐵",eta:"約 20–35 分鐘",map:gmap("BMW Museum Munich")}],
+         tips:"雨雪天很適合。"},
+        {time:"13:30",dur:"2 小時",title:"午餐＋最後購物（市中心/市集）",
+         route:[{from:"BMW Museum",to:"Altstadt Munich",mode:"地鐵",eta:"約 15–30 分鐘",map:gmap("Altstadt Munich")}]},
+        {time:"18:00",dur:"1.5 小時",title:"告別晚餐（巴伐利亞菜）",
+         route:[{from:"Altstadt",to:"Munich",mode:"步行",eta:"約 10–20 分鐘",map:gmap("Munich")}]}
+       ]},
+
+      {day:14,date:"2026-12-05",city:"Munich",title:"回程日｜前往機場 → CX300 返港",
+       blocks:[
+        {time:"08:30",dur:"1.5 小時",title:"整理行李＋退房 → 前往機場",
+         route:[{from:"住宿（Munich）",to:"Munich Airport",mode:"S-Bahn/計程車",eta:"約 40–60 分鐘",map:gmap("Munich Airport")}],
+         tips:"建議預留退稅/登機時間。"},
+        {time:"12:00",dur:"飛行",title:"CX300 起飛：慕尼黑 → 香港（+1日 06:00 到）",
+         route:[{from:"MUC",to:"HKG",mode:"飛機",eta:"依航班",map:gmap("Hong Kong International Airport")}]}]}
+    ];
+
+    /***********************
+     * Overview Table
+     ************************/
+    const overviewTable = $('#overviewTable');
+    function buildOverview(){
+      overviewTable.innerHTML = "";
+      tripDays.forEach(d=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-semibold mono">Day ${d.day}</td>
+          <td class="py-2 px-3 mono">${d.date}</td>
+          <td class="py-2 px-3">${d.city}</td>
+          <td class="py-2 px-3">${d.title}</td>
+          <td class="py-2 px-3 text-slate-600">${d.hotel ? `住宿：${d.hotel}` : "住宿：未定"}</td>
+        `;
+        overviewTable.appendChild(tr);
+      });
+    }
+
+    /***********************
+     * Daily Timeline Cards (Accordion)
+     ************************/
+    const dayCards = $('#dayCards');
+
+    function renderRoute(route=[]){
+      if(!route.length) return "";
+      return route.map((r, idx)=>`
+        <div class="mt-2 rounded-xl border border-slate-200 bg-white/70 p-3">
+          <div class="text-xs text-slate-500">路線 ${idx+1}</div>
+          <div class="mt-1 text-sm">
+            <span class="font-semibold">${r.from}</span>
+            <span class="text-slate-500"> → </span>
+            <span class="font-semibold">${r.to}</span>
+          </div>
+          <div class="mt-1 text-xs text-slate-600">
+            交通：${r.mode}｜預估：${r.eta}｜
+            <a class="link" href="${r.map}" target="_blank" rel="noopener">Google Maps</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildDayCards(filterText=""){
+      const q=(filterText||"").trim().toLowerCase();
+      dayCards.innerHTML="";
+      tripDays.forEach(d=>{
+        const blob=JSON.stringify(d).toLowerCase();
+        if(q && !blob.includes(q)) return;
+
+        const card=document.createElement('div');
+        card.className="rounded-2xl border border-slate-200 bg-white/60 overflow-hidden";
+        card.dataset.day=String(d.day);
+
+        card.innerHTML = `
+          <button class="dayToggle w-full text-left px-4 py-4 flex items-start justify-between gap-3 hover:bg-white/60">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="font-semibold mono">Day ${d.day}</div>
+                <div class="text-slate-600 mono text-sm">${d.date}</div>
+                <span class="badge rounded-full px-3 py-1 text-xs bg-white/70">${d.city}</span>
+              </div>
+              <div class="mt-1 font-semibold">${d.title}</div>
+              <div class="mt-1 text-xs text-slate-600">${d.hotel ? `住宿：${d.hotel}` : "住宿：未定"}</div>
+            </div>
+            <div class="shrink-0 text-slate-700 mono text-lg">＋</div>
+          </button>
+        `;
+
+        const body=document.createElement('div');
+        body.className="dayBody hidden px-4 pb-4";
+        body.innerHTML = `
+          <div class="mt-2 space-y-3">
+            ${d.blocks.map(b=>`
+              <div class="rounded-2xl border border-slate-200 bg-white/75 p-4">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="badge rounded-full px-3 py-1 text-xs bg-slate-50 mono">${b.time}</span>
+                      <span class="badge rounded-full px-3 py-1 text-xs bg-slate-50">${b.dur}</span>
+                    </div>
+                    <div class="mt-2 font-semibold">${b.title}</div>
+                    ${b.tips ? `<div class="mt-1 text-sm text-slate-700">${b.tips}</div>` : ""}
+                  </div>
+                </div>
+                ${renderRoute(b.route)}
+              </div>
+            `).join("")}
+          </div>
+        `;
+        card.appendChild(body);
+        dayCards.appendChild(card);
+      });
+    }
+
+    dayCards.addEventListener('click', (e)=>{
+      const btn=e.target.closest('.dayToggle');
+      if(!btn) return;
+      const card=btn.closest('[data-day]');
+      const body=card.querySelector('.dayBody');
+      const icon=btn.querySelector('.mono.text-lg') || btn.querySelector('.mono');
+
+      const open = !body.classList.contains('hidden');
+      body.classList.toggle('hidden', open);
+      if(icon) icon.textContent = open ? "＋" : "－";
+    });
+
+    $('#btnExpandAll').addEventListener('click', ()=>{
+      showSection('daily');
+      $$('.dayBody', dayCards).forEach(b=>b.classList.remove('hidden'));
+      $$('.dayToggle .mono.text-lg', dayCards).forEach(i=>i.textContent="－");
+      $$('.dayToggle .mono', dayCards).forEach(i=>{
+        if(i.textContent==="＋") i.textContent="－";
+      });
+    });
+
+    $('#btnCollapseAll').addEventListener('click', ()=>{
+      showSection('daily');
+      $$('.dayBody', dayCards).forEach(b=>b.classList.add('hidden'));
+      $$('.dayToggle .mono.text-lg', dayCards).forEach(i=>i.textContent="＋");
+      $$('.dayToggle .mono', dayCards).forEach(i=>{
+        if(i.textContent==="－") i.textContent="＋";
+      });
+    });
+
+    $('#btnJumpDay1').addEventListener('click', ()=>{
+      const el=$('[data-day="1"]', dayCards);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    $('#dailySearch').addEventListener('input', (e)=>buildDayCards(e.target.value));
+
+    function jumpNearestDay(){
+      const today=new Date();
+      const diffs=tripDays.map(d=>{
+        const dt=new Date(d.date+"T00:00:00");
+        return {day:d.day, diff:Math.abs(dt-today)};
+      }).sort((a,b)=>a.diff-b.diff);
+      const nearest=diffs[0]?.day || 1;
+      showSection('daily');
+      setTimeout(()=>{
+        const el=$('[data-day="'+nearest+'"]', dayCards);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      }, 80);
+    }
+    $('#btnJumpNearest').addEventListener('click', jumpNearestDay);
+
+    /***********************
+     * Shopping Checklist + Subtotal
+     ************************/
+    const SHOP_KEY="trip_spa_day3_shopping_v2";
+    const NOTES_KEY="trip_spa_day3_notes_v2";
+
+    const shoppingDefaults=[
+      {id:"FRAGRANCE",name:"香氛",price:120,qty:1,checked:true},
+      {id:"BEAUTY",name:"美妝",price:80,qty:1,checked:true},
+      {id:"GOURMET",name:"食品（果醬/餅乾/鵝肝醬等）",price:35,qty:2,checked:true},
+      {id:"CHOCOLATE",name:"巧克力/甜點禮盒",price:45,qty:2,checked:true},
+      {id:"WINE",name:"酒（葡萄酒/香檳）",price:60,qty:1,checked:false},
+      {id:"TEA",name:"茶/花草茶（可選）",price:18,qty:2,checked:false}
+    ];
+
+    let shoppingState=loadLS(SHOP_KEY, shoppingDefaults);
+
+    const shoppingRows=$('#shoppingRows');
+    const shoppingSubtotalEl=$('#shoppingSubtotal');
+    const shoppingCountEl=$('#shoppingCount');
+    const shoppingQtyTotalEl=$('#shoppingQtyTotal');
+    const shoppingNotes=$('#shoppingNotes');
+
+    shoppingNotes.value=loadLS(NOTES_KEY, "");
+    shoppingNotes.addEventListener('input', ()=>saveLS(NOTES_KEY, shoppingNotes.value));
+
+    function calcShopping(){
+      let subtotal=0, count=0, qtyTotal=0;
+      shoppingState.forEach(it=>{
+        const p=Number(it.price||0), q=Number(it.qty||0);
+        if(it.checked){
+          count+=1; qtyTotal+=q; subtotal+=p*q;
+        }
+      });
+      shoppingSubtotalEl.textContent=fmt2(subtotal);
+      shoppingCountEl.textContent=count;
+      shoppingQtyTotalEl.textContent=qtyTotal;
+    }
+
+    function renderShopping(){
+      shoppingRows.innerHTML="";
+      shoppingState.forEach((it, idx)=>{
+        const rowSubtotal = it.checked ? Number(it.price||0)*Number(it.qty||0) : 0;
+        const tr=document.createElement('tr');
+        tr.innerHTML=`
+          <td class="py-2 px-3">
+            <input type="checkbox" data-idx="${idx}" data-field="checked" ${it.checked?"checked":""}/>
+          </td>
+          <td class="py-2 px-3">${it.name}</td>
+          <td class="py-2 px-3">
+            <input class="w-24 rounded-lg border border-slate-200 bg-white px-2 py-1 mono"
+              type="number" min="0" step="1" data-idx="${idx}" data-field="price" value="${it.price}">
+          </td>
+          <td class="py-2 px-3">
+            <input class="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 mono"
+              type="number" min="0" step="1" data-idx="${idx}" data-field="qty" value="${it.qty}">
+          </td>
+          <td class="py-2 px-3 mono">€ ${fmt2(rowSubtotal)}</td>
+        `;
+        shoppingRows.appendChild(tr);
+      });
+      saveLS(SHOP_KEY, shoppingState);
+      calcShopping();
+    }
+
+    shoppingRows.addEventListener('input', (e)=>{
+      const el=e.target;
+      const idx=Number(el.dataset.idx);
+      const field=el.dataset.field;
+      if(Number.isNaN(idx) || !field) return;
+
+      if(field==="checked") shoppingState[idx].checked=el.checked;
+      if(field==="price") shoppingState[idx].price=Number(el.value||0);
+      if(field==="qty") shoppingState[idx].qty=Number(el.value||0);
+
+      renderShopping();
+    });
+
+    $('#btnResetShopping').addEventListener('click', ()=>{
+      shoppingState=JSON.parse(JSON.stringify(shoppingDefaults));
+      saveLS(SHOP_KEY, shoppingState);
+      saveLS(NOTES_KEY, "");
+      shoppingNotes.value="";
+      renderShopping();
+    });
+
+    /***********************
+     * Food Map (Filter)
+     ************************/
+    const foodData=[
+      {city:"Paris",name:"Le Comptoir du Relais",tag:["法式小酒館","Bistro"],note:"經典巴黎小酒館，午餐較易入座。",q:"Le Comptoir du Relais, 9 Carrefour de l’Odéon, 75006 Paris"},
+      {city:"Paris",name:"Chez Janou",tag:["南法菜","Bistro"],note:"普羅旺斯風味，氣氛很好。",q:"Chez Janou, 2 Rue Roger Verlomme, 75003 Paris"},
+      {city:"Paris",name:"Benoit (Ducasse)",tag:["法式經典","Bistro"],note:"老派法式經典，適合想吃傳統菜。",q:"Benoit, 20 Rue Saint-Martin, 75004 Paris"},
+      {city:"Paris",name:"Parcelles",tag:["自然酒","Bistro"],note:"Marais 區人氣 bistro＋自然酒。",q:"Parcelles, 13 Rue Chapon, 75003 Paris"},
+      {city:"Paris",name:"Septime",tag:["現代法餐","Fine Dining"],note:"非常受歡迎，建議提早訂位。",q:"Septime, 80 Rue de Charonne, 75011 Paris"},
+      {city:"Paris",name:"Du Pain et des Idées",tag:["烘焙","甜點"],note:"可頌/麵包名店，適合移動補給。",q:"Du Pain et des Idées, 34 Rue Yves Toudic, 75010 Paris"},
+
+      {city:"Nice",name:"Chez Pipo",tag:["在地小吃","Socca"],note:"必吃 socca（尼斯代表小吃）。",q:"Chez Pipo, 13 Rue Bavastro, 06300 Nice"},
+      {city:"Nice",name:"La Merenda",tag:["南法家常","在地"],note:"小而強的在地名店，建議提早規劃。",q:"La Merenda, 4 Rue Raoul Bosio, 06300 Nice"},
+      {city:"Nice",name:"Acchiardo",tag:["南法菜","在地"],note:"家庭式餐廳，經典 Niçoise 菜。",q:"Acchiardo, 38 Rue Droite, 06300 Nice"},
+      {city:"Nice",name:"Cours Saleya Market",tag:["市集","小吃"],note:"白天市集很好逛。",q:"Cours Saleya, Nice"},
+
+      {city:"Monaco",name:"Café de Paris Monte-Carlo",tag:["咖啡館","打卡"],note:"蒙地卡羅經典場景，適合喝一杯。",q:"Café de Paris Monte-Carlo"},
+      {city:"Èze",name:"Fragonard Parfumeur",tag:["香水","體驗"],note:"香水工坊/商店，順路很合適。",q:"Fragonard Eze"},
+
+      {city:"Cannes",name:"Marché Forville",tag:["市集","小吃"],note:"在地市場，可買熟食/水果。",q:"Marché Forville Cannes"},
+      {city:"Antibes",name:"Marché Provençal",tag:["市集","小吃"],note:"安提布市集，很普羅旺斯。",q:"Marché Provençal Antibes"},
+
+      {city:"Amsterdam",name:"Restaurant De Kas",tag:["Farm-to-table","特色餐廳"],note:"溫室餐廳體驗，季節食材出色。",q:"Restaurant De Kas, Kamerlingh Onneslaan 3, 1097 DE Amsterdam"},
+      {city:"Amsterdam",name:"Moeders",tag:["荷蘭家常","在地"],note:"荷蘭家常菜名店。",q:"Moeders, Rozengracht 251, 1016 SX Amsterdam"},
+      {city:"Amsterdam",name:"Sampurna",tag:["印尼菜","Rijsttafel"],note:"經典 rijsttafel 選擇。",q:"Sampurna, Singel 498, Amsterdam"},
+
+      {city:"Munich",name:"Café Frischhut",tag:["甜點","在地"],note:"Schmalznudel 代表。",q:"Café Frischhut, Prälat-Zistl-Straße 8, 80331 München"},
+      {city:"Munich",name:"Viktualienmarkt",tag:["市集","小吃"],note:"午餐/熟食/伴手禮一站式。",q:"Viktualienmarkt, Munich"},
+      {city:"Munich",name:"Augustiner-Keller",tag:["啤酒館","傳統"],note:"體驗啤酒館文化。",q:"Augustiner-Keller, Arnulfstraße 52, München"}
+    ];
+
+    const foodCitySel=$('#foodCity');
+    const foodTagSel=$('#foodTag');
+    const foodSearch=$('#foodSearch');
+    const foodList=$('#foodList');
+
+    const uniq = (arr)=>Array.from(new Set(arr));
+
+    function buildFoodFilters(){
+      uniq(foodData.map(x=>x.city)).sort().forEach(c=>{
+        const opt=document.createElement('option');
+        opt.value=c; opt.textContent=c;
+        foodCitySel.appendChild(opt);
+      });
+      uniq(foodData.flatMap(x=>x.tag)).sort().forEach(t=>{
+        const opt=document.createElement('option');
+        opt.value=t; opt.textContent=t;
+        foodTagSel.appendChild(opt);
+      });
+    }
+
+    function renderFood(){
+      const city=foodCitySel.value;
+      const tag=foodTagSel.value;
+      const q=(foodSearch.value||"").trim().toLowerCase();
+
+      const filtered=foodData.filter(x=>{
+        const okCity=(city==="ALL"||x.city===city);
+        const okTag=(tag==="ALL"||x.tag.includes(tag));
+        const blob=(x.city+" "+x.name+" "+x.note+" "+x.tag.join(" ")).toLowerCase();
+        const okQ=(!q||blob.includes(q));
+        return okCity&&okTag&&okQ;
+      });
+
+      foodList.innerHTML="";
+      if(!filtered.length){
+        foodList.innerHTML=`
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4 text-sm text-slate-700">
+            沒有符合條件的餐廳。可切換城市/分類或清空搜尋。
+          </div>`;
+        return;
+      }
+
+      filtered.forEach(x=>{
+        const div=document.createElement('div');
+        div.className="rounded-2xl border border-slate-200 bg-white/70 p-4";
+        const map=gmap(x.q);
+        div.innerHTML=`
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge rounded-full px-3 py-1 text-xs bg-slate-50">${x.city}</span>
+            ${x.tag.map(t=>`<span class="badge rounded-full px-3 py-1 text-xs bg-white/70">${t}</span>`).join("")}
+          </div>
+          <div class="mt-2 font-semibold">${x.name}</div>
+          <div class="mt-1 text-sm text-slate-700">${x.note}</div>
+          <div class="mt-2 text-sm"><a class="link" href="${map}" target="_blank" rel="noopener">Google Maps</a></div>
+        `;
+        foodList.appendChild(div);
+      });
+    }
+
+    foodCitySel.addEventListener('change', renderFood);
+    foodTagSel.addEventListener('change', renderFood);
+    foodSearch.addEventListener('input', renderFood);
+
+    /***********************
+     * Costs Estimator + Chart.js
+     ************************/
+    const COST_KEY="trip_spa_costs_v2";
+    const costsDefault=[
+      {on:true,cat:"Flights",item:"HKG → Paris（2人，預估）",price:1200,qty:1},
+      {on:true,cat:"Flights",item:"Paris → Nice（2人，預估）",price:240,qty:1},
+      {on:true,cat:"Flights",item:"Nice → Amsterdam（2人，預估）",price:320,qty:1},
+      {on:true,cat:"Flights",item:"Amsterdam → Munich（2人，預估）",price:280,qty:1},
+      {on:true,cat:"Flights",item:"Munich → HKG（2人，預估）",price:1300,qty:1},
+
+      {on:true,cat:"Local Transport",item:"巴黎交通（地鐵/巴士）",price:60,qty:1},
+      {on:true,cat:"Local Transport",item:"尼斯交通（電車/巴士＋少量計程）",price:50,qty:1},
+      {on:true,cat:"Local Transport",item:"阿姆斯特丹交通（電車/地鐵）",price:45,qty:1},
+      {on:true,cat:"Local Transport",item:"慕尼黑交通（地鐵/電車）",price:45,qty:1},
+
+      {on:true,cat:"Attractions",item:"凡爾賽宮（2人，預估）",price:40,qty:1},
+      {on:true,cat:"Attractions",item:"Mont Saint-Michel 一日團（2人，預估）",price:260,qty:1},
+      {on:false,cat:"Attractions",item:"羅浮宮門票（你們已決定不入場）",price:36,qty:1},
+      {on:true,cat:"Attractions",item:"阿姆斯特丹運河巡航（2人，預估）",price:40,qty:1},
+      {on:true,cat:"Attractions",item:"梵高博物館（2人，預估）",price:40,qty:1},
+      {on:true,cat:"Attractions",item:"Rijksmuseum（2人，預估）",price:44,qty:1},
+      {on:true,cat:"Attractions",item:"BMW Museum 或其他博物館（2人，預估）",price:36,qty:1}
+    ];
+
+    let costsState=loadLS(COST_KEY, costsDefault);
+
+    const costRows=$('#costRows');
+    const costTotalEl=$('#costTotal');
+    const costBreakdownEl=$('#costBreakdown');
+    let costChart;
+
+    const costSubtotal=(r)=>r.on ? Number(r.price||0)*Number(r.qty||0) : 0;
+
+    function calcCosts(){
+      let total=0; const byCat={};
+      costsState.forEach(r=>{
+        const sub=costSubtotal(r);
+        total+=sub;
+        byCat[r.cat]=(byCat[r.cat]||0)+sub;
+      });
+      costTotalEl.textContent=fmt2(total);
+
+      costBreakdownEl.innerHTML="";
+      Object.keys(byCat).sort().forEach(cat=>{
+        const div=document.createElement('div');
+        div.className="flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-3 py-2";
+        div.innerHTML=`<div class="text-slate-700">${cat}</div><div class="font-semibold mono">€ ${fmt2(byCat[cat])}</div>`;
+        costBreakdownEl.appendChild(div);
+      });
+
+      const labels=Object.keys(byCat).sort();
+      const values=labels.map(l=>byCat[l]);
+
+      const ctx=$('#costChart').getContext('2d');
+      if(costChart) costChart.destroy();
+      costChart=new Chart(ctx,{
+        type:'bar',
+        data:{labels, datasets:[{label:'EUR', data:values}]},
+        options:{
+          responsive:true,
+          plugins:{legend:{display:false}, tooltip:{enabled:true}},
+          scales:{y:{beginAtZero:true}}
+        }
+      });
+    }
+
+    function renderCosts(){
+      costRows.innerHTML="";
+      costsState.forEach((r, idx)=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`
+          <td class="py-2 px-3"><input type="checkbox" data-idx="${idx}" data-field="on" ${r.on?"checked":""}/></td>
+          <td class="py-2 px-3">${r.cat}</td>
+          <td class="py-2 px-3">${r.item}</td>
+          <td class="py-2 px-3">
+            <input class="w-24 rounded-lg border border-slate-200 bg-white px-2 py-1 mono"
+              type="number" min="0" step="1" data-idx="${idx}" data-field="price" value="${r.price}">
+          </td>
+          <td class="py-2 px-3">
+            <input class="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 mono"
+              type="number" min="0" step="1" data-idx="${idx}" data-field="qty" value="${r.qty}">
+          </td>
+          <td class="py-2 px-3 mono">€ ${fmt2(costSubtotal(r))}</td>
+        `;
+        costRows.appendChild(tr);
+      });
+      saveLS(COST_KEY, costsState);
+      calcCosts();
+    }
+
+    costRows.addEventListener('input', (e)=>{
+      const el=e.target;
+      const idx=Number(el.dataset.idx);
+      const field=el.dataset.field;
+      if(Number.isNaN(idx)||!field) return;
+
+      if(field==="on") costsState[idx].on=el.checked;
+      if(field==="price") costsState[idx].price=Number(el.value||0);
+      if(field==="qty") costsState[idx].qty=Number(el.value||0);
+
+      renderCosts();
+    });
+
+    $('#btnResetCosts').addEventListener('click', ()=>{
+      costsState=JSON.parse(JSON.stringify(costsDefault));
+      saveLS(COST_KEY, costsState);
+      renderCosts();
+    });
+
+    /***********************
+     * Flex Plan
+     ************************/
+    const flexData=[
+      {city:"Paris",title:"雨天/降溫備案",logic:"把戶外段換成博物館＋百貨，晚餐照常。",
+       items:[
+        {name:"奧賽博物館 Musée d'Orsay",map:gmap("Musée d'Orsay")},
+        {name:"蓬皮杜中心 Centre Pompidou",map:gmap("Centre Pompidou")},
+        {name:"室內購物：老佛爺/春天百貨",map:gmap("Galeries Lafayette Haussmann")},
+        {name:"咖啡館＋甜點巡禮",map:gmap("Paris pastry")}
+       ]},
+      {city:"Nice",title:"雨天/大風備案",logic:"縮短海濱，改室內展館＋慢食。",
+       items:[
+        {name:"馬蒂斯博物館 Musée Matisse",map:gmap("Musée Matisse Nice")},
+        {name:"老城周邊室內市場/熟食",map:gmap("Vieux Nice")},
+        {name:"咖啡館＋海鮮餐廳",map:gmap("Nice restaurant")}
+       ]},
+      {city:"Amsterdam",title:"雨天備案",logic:"運河船多有頂；也可改博物館加長。",
+       items:[
+        {name:"梵高博物館",map:gmap("Van Gogh Museum")},
+        {name:"Rijksmuseum",map:gmap("Rijksmuseum")},
+        {name:"咖啡館＋室內景點",map:gmap("Amsterdam cafe")}
+       ]},
+      {city:"Munich",title:"雨雪備案",logic:"市集冷也能逛；多安排室內取暖點。",
+       items:[
+        {name:"德意志博物館 Deutsches Museum",map:gmap("Deutsches Museum")},
+        {name:"BMW Museum",map:gmap("BMW Museum Munich")},
+        {name:"市集＋室內啤酒館",map:gmap("Marienplatz Munich")}
+       ]}
+    ];
+
+    const flexCards=$('#flexCards');
+    function renderFlex(){
+      flexCards.innerHTML="";
+      flexData.forEach(c=>{
+        const div=document.createElement('div');
+        div.className="rounded-2xl border border-slate-200 bg-white/70 p-4";
+        div.innerHTML=`
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">${c.city}｜${c.title}</div>
+            <span class="badge rounded-full px-3 py-1 text-xs bg-slate-50">備案</span>
+          </div>
+          <div class="mt-2 text-sm text-slate-700">${c.logic}</div>
+          <ul class="mt-3 space-y-2 text-sm">
+            ${c.items.map(it=>`
+              <li class="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-white/70 p-3">
+                <span>${it.name}</span>
+                <a class="link shrink-0" href="${it.map}" target="_blank" rel="noopener">Maps</a>
+              </li>
+            `).join("")}
+          </ul>
+        `;
+        flexCards.appendChild(div);
+      });
+    }
+
+    /***********************
+     * Packing Checklist
+     ************************/
+    const PACK_KEY="trip_spa_pack_v2";
+    const packTemplate=[
+      {group:"證件與金融",items:["護照（有效期≥6個月）","機票/行程單（離線保存）","旅遊保險單","信用卡/備用卡","少量現金（EUR）"]},
+      {group:"電子與充電",items:["萬用轉插（歐規 Type C/E/F）","手機充電線","行動電源","耳機","eSIM/漫遊設定確認"]},
+      {group:"衣物（11–12月偏冷）",items:["保暖外套（防風/防雨）","保暖內層（發熱衣）","圍巾/手套/帽","好走防滑鞋"]},
+      {group:"個人用品與藥物",items:["常用藥/腸胃藥/止痛藥","創可貼/簡易急救","保濕用品","牙刷牙膏","隱形眼鏡用品（如有）"]},
+      {group:"旅途便利",items:["可折疊袋（購物/市集）","雨具（輕便雨傘/雨衣）","保溫水瓶","行李秤（回程）","退稅收據集中資料夾"]}
+    ];
+
+    let packState=loadLS(PACK_KEY, null);
+    if(!packState){
+      packState=packTemplate.map(g=>({group:g.group,items:g.items.map(name=>({name,done:false}))}));
+      saveLS(PACK_KEY, packState);
+    }
+
+    const packList=$('#packList');
+    function renderPack(){
+      packList.innerHTML="";
+      packState.forEach((g, gi)=>{
+        const div=document.createElement('div');
+        div.className="rounded-2xl border border-slate-200 bg-white/70 p-3";
+        div.innerHTML=`
+          <div class="font-semibold">${g.group}</div>
+          <div class="mt-2 space-y-2">
+            ${g.items.map((it, ii)=>`
+              <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" data-gi="${gi}" data-ii="${ii}" ${it.done?"checked":""}/>
+                <span class="${it.done?"line-through text-slate-400":"text-slate-700"}">${it.name}</span>
+              </label>
+            `).join("")}
+          </div>
+        `;
+        packList.appendChild(div);
+      });
+    }
+
+    packList.addEventListener('change', (e)=>{
+      const el=e.target;
+      if(el.type!=="checkbox") return;
+      const gi=Number(el.dataset.gi), ii=Number(el.dataset.ii);
+      if(Number.isNaN(gi)||Number.isNaN(ii)) return;
+      packState[gi].items[ii].done=el.checked;
+      saveLS(PACK_KEY, packState);
+      renderPack();
+    });
+
+    $('#btnResetPack').addEventListener('click', ()=>{
+      packState=packTemplate.map(g=>({group:g.group,items:g.items.map(name=>({name,done:false}))}));
+      saveLS(PACK_KEY, packState);
+      renderPack();
+    });
+
+    /***********************
+     * Embassies (Maps)
+     ************************/
+    const embassyList=$('#embassyList');
+    const embassies=[
+      {city:"Paris（法國）",rows:[
+        {who:"中國駐法國大使館",addr:"20 Rue Monsieur, 75007 Paris",map:gmap("20 Rue Monsieur 75007 Paris")},
+        {who:"中國駐法國領事部",addr:"11 Avenue George V, 75008 Paris",map:gmap("11 Avenue George V 75008 Paris")},
+        {who:"英國在巴黎（GOV.UK）",addr:"35 rue du Faubourg Saint-Honoré, 75008 Paris",map:gmap("35 rue du Faubourg Saint-Honoré 75008 Paris")}
+      ]},
+      {city:"Nice/南法（法國）",rows:[
+        {who:"（南法就近）中國駐馬賽總領事館",addr:"20 Boulevard Carmagnole, 13008 Marseille",map:gmap("20 Boulevard Carmagnole 13008 Marseille")},
+        {who:"英國在法國求助入口",addr:"GOV.UK France",map:"https://www.gov.uk/world/france"}
+      ]},
+      {city:"Amsterdam（荷蘭）",rows:[
+        {who:"中國駐荷蘭大使館（海牙）",addr:"Willem Lodewijklaan 10, 2517 JT The Hague",map:gmap("Willem Lodewijklaan 10 2517 JT The Hague")},
+        {who:"英國駐海牙大使館",addr:"Lange Voorhout 10, 2514 ED The Hague",map:gmap("Lange Voorhout 10 2514 ED The Hague")}
+      ]},
+      {city:"Munich（德國）",rows:[
+        {who:"中國駐慕尼黑總領事館",addr:"Hofmannstrasse 57, 81379 Munich",map:gmap("Hofmannstrasse 57 81379 Munich")},
+        {who:"英國駐慕尼黑總領事館",addr:"Möhlstraße 5, 81675 München",map:gmap("Möhlstraße 5 81675 München")}
+      ]}
+    ];
+
+    function renderEmbassies(){
+      embassyList.innerHTML="";
+      embassies.forEach(g=>{
+        const div=document.createElement('div');
+        div.className="rounded-2xl border border-slate-200 bg-white/70 p-3";
+        div.innerHTML=`
+          <div class="font-semibold">${g.city}</div>
+          <div class="mt-2 space-y-2">
+            ${g.rows.map(r=>`
+              <div class="rounded-xl border border-slate-200 bg-white/70 p-3">
+                <div class="font-semibold">${r.who}</div>
+                <div class="mt-1 text-slate-700">${r.addr}</div>
+                <div class="mt-1"><a class="link" href="${r.map}" target="_blank" rel="noopener">Google Maps</a></div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        embassyList.appendChild(div);
+      });
+    }
+
+    /***********************
+     * Render + Init
+     ************************/
+    buildOverview();
+    buildDayCards();
+    renderShopping();
+    buildFoodFilters();
+    renderFood();
+    renderCosts();
+    renderFlex();
+    renderPack();
+    renderEmbassies();
+
+    showSection('overview');
+  </script>
+</body>
+</html>
